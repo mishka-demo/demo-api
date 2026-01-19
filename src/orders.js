@@ -1,3 +1,4 @@
 export function orderTotal(items) {
-  return items.reduce((sum, { price, quantity }) => sum + price * quantity, 0);
+  const cents = items.reduce((sum, { price, quantity }) => sum + Math.round(price * 100) * quantity, 0);
+  return cents / 100;
 }
